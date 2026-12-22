@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:yami_core/src/json/_json.dart';
 
 part 'surface.g.dart';
 
@@ -9,9 +10,11 @@ class Surface {
   const Surface({
     required this.id,
     required this.terrainId,
-    required this.label,
-    required this.maxX,
-    required this.maxY,
+    this.label = 'Untitled surface',
+    this.maxX = 100,
+    this.maxY = 0,
+    this.children = const [],
+    this.ambiances = const {},
   });
 
   /// Create an instance from a JSON object.
@@ -25,8 +28,6 @@ class Surface {
   final String terrainId;
 
   /// The label for this surface.
-  ///
-  /// The [label] will be spoken when the player enters this surface.
   final String label;
 
   /// The maximum x coordinate of this surface.
@@ -34,6 +35,16 @@ class Surface {
 
   /// The maximum y coordinate of this surface.
   final int maxY;
+
+  /// The children of this surface.
+  final List<ChildSurface> children;
+
+  /// The ambiances for this surface.
+  ///
+  /// The keys of [ambiances] are the ID's of [WeatherSystem]s. If the current
+  /// [WeatherSystem] is not found in the [ambiances] map, then no ambiance will
+  /// be played.
+  final Map<String, SoundReference> ambiances;
 
   /// Convert an instance to JSON.
   Map<String, dynamic> toJson() => _$SurfaceToJson(this);
