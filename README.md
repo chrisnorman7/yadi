@@ -1,39 +1,7 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# YAMI - Yet Another Map Interpreter
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+## Description
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+In my ongoing quest to find a mapping system I like, I'm attempting t make a tree-based system. These maps should have weather, which will define things like how footsteps sound on a given terrain, and how far the player moves when they step.
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
-
-## Features
-
-TODO: List what your package can do. Maybe include images, gifs, or videos.
-
-## Getting started
-
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
-
-## Usage
-
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
-
-```dart
-const like = 'sample';
-```
-
-## Additional information
-
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+Maps will also be build up of little boxes, which will sit inside each other. For example, you might have a 100 x 100 map, with a wall around the outside. You would start by making the outer wall, which would be a 102 x 102 square which cannot be walked upon, and then place the main map as a 100 x 100 square inside that, which can be walked upon. Inside that smaller map, you can place your other structures.

@@ -12,6 +12,8 @@ Terrain _$TerrainFromJson(Map<String, dynamic> json) => Terrain(
   footstepIntervals: (json['footstepIntervals'] as Map<String, dynamic>).map(
     (k, e) => MapEntry(k, Duration(microseconds: (e as num).toInt())),
   ),
+  canWalk: json['canWalk'] as bool? ?? true,
+  canShoot: json['canShoot'] as bool? ?? true,
   footstepSounds:
       (json['footstepSounds'] as Map<String, dynamic>?)?.map(
         (k, e) =>
@@ -22,6 +24,8 @@ Terrain _$TerrainFromJson(Map<String, dynamic> json) => Terrain(
 
 Map<String, dynamic> _$TerrainToJson(Terrain instance) => <String, dynamic>{
   'id': instance.id,
+  'canWalk': instance.canWalk,
+  'canShoot': instance.canShoot,
   'stepLengths': instance.stepLengths,
   'footstepSounds': instance.footstepSounds,
   'footstepIntervals': instance.footstepIntervals.map(

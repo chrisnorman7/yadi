@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:yami/src/json/sound_reference.dart';
+import 'package:yami_core/src/json/sound_reference.dart';
 
 part 'random_sound.g.dart';
 

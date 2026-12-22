@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:yami/src/json/random_sound.dart';
-import 'package:yami/src/json/sound_reference.dart';
+import 'package:yami_core/src/json/random_sound.dart';
+import 'package:yami_core/src/json/sound_reference.dart';
 
 part 'weather_system.g.dart';
 

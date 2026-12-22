@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import 'package:yami/yami.dart';
+import 'package:yami_core/yami_core.dart';
 
 void main() {
   group('parseDuration', () {

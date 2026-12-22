@@ -7,6 +7,7 @@ analyzer:
     strict-raw-types: true
   exclude:
     - lib/src/json/**.g.dart
+    - build/**
 linter:
   rules:
     - always_declare_return_types

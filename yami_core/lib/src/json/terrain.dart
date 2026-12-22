@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:yami/yami.dart';
+import 'package:yami_core/yami_core.dart';
 
 part 'terrain.g.dart';
 
@@ -11,6 +11,8 @@ class Terrain {
     required this.id,
     required this.stepLengths,
     required this.footstepIntervals,
+    this.canWalk = true,
+    this.canShoot = true,
     this.footstepSounds = const {},
   });
 
@@ -20,6 +22,18 @@ class Terrain {
 
   /// The ID of the terrain.
   final String id;
+
+  /// Whether players can walk on tiles of this type.
+  ///
+  /// If [canWalk] is `false`, the player will hear the footstep sound as they
+  /// try and enter the tile.
+  final bool canWalk;
+
+  /// Whether weapons fire can pass through this terrain.
+  ///
+  /// If [canShoot] is `false`, weapons fire will stop when hitting tiles of
+  /// this type, even if [canWalk] is `true`.
+  final bool canShoot;
 
   /// Ho far the player will travel in a step when they traverse tiles made from
   /// this terrain.
