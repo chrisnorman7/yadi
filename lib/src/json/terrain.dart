@@ -1,0 +1,45 @@
+import 'package:json_annotation/json_annotation.dart';
+import 'package:yami/yami.dart';
+
+part 'terrain.g.dart';
+
+/// A piece of terrain.
+@JsonSerializable()
+class Terrain {
+  /// Create an instance.
+  const Terrain({
+    required this.id,
+    required this.stepLengths,
+    required this.footstepIntervals,
+    this.footstepSounds = const {},
+  });
+
+  /// Create an instance from a JSON object.
+  factory Terrain.fromJson(Map<String, dynamic> json) =>
+      _$TerrainFromJson(json);
+
+  /// The ID of the terrain.
+  final String id;
+
+  /// Ho far the player will travel in a step when they traverse tiles made from
+  /// this terrain.
+  ///
+  /// The step length will depend on which weather system is being used.
+  ///
+  /// The keys for the [stepLengths] map are ID's of [WeatherSystem]s.
+  final Map<String, int> stepLengths;
+
+  /// The footsteps for tiles of this terrain type, depending on the current
+  /// [WeatherSystem].
+  ///
+  /// The keys of the [footstepSounds] map are the ID's of [WeatherSystem]s.
+  final Map<String, SoundReference> footstepSounds;
+
+  /// How often the player can move, depending on [WeatherSystem].
+  ///
+  /// The keys of [footstepIntervals] are the ID of [WeatherSystem]s.
+  final Map<String, Duration> footstepIntervals;
+
+  /// Convert an instance to JSON.
+  Map<String, dynamic> toJson() => _$TerrainToJson(this);
+}
