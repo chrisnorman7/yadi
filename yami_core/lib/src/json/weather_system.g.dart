@@ -18,10 +18,10 @@ WeatherSystem _$WeatherSystemFromJson(Map<String, dynamic> json) =>
       nextId: json['nextId'] as String?,
       startSound: json['startSound'] == null
           ? null
-          : SoundReference.fromJson(json['startSound'] as Map<String, dynamic>),
+          : SoundReference.fromJson(json['startSound'] as String),
       endSound: json['endSound'] == null
           ? null
-          : SoundReference.fromJson(json['endSound'] as Map<String, dynamic>),
+          : SoundReference.fromJson(json['endSound'] as String),
       randomSounds:
           (json['randomSounds'] as List<dynamic>?)
               ?.map((e) => RandomSound.fromJson(e as Map<String, dynamic>))

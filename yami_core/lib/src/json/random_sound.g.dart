@@ -7,7 +7,7 @@ part of 'random_sound.dart';
 // **************************************************************************
 
 RandomSound _$RandomSoundFromJson(Map<String, dynamic> json) => RandomSound(
-  sound: SoundReference.fromJson(json['sound'] as Map<String, dynamic>),
+  sound: SoundReference.fromJson(json['sound'] as String),
   minDuration: Duration(microseconds: (json['minDuration'] as num).toInt()),
   maxDuration: json['maxDuration'] == null
       ? Duration.zero

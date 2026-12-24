@@ -19,8 +19,7 @@ Surface _$SurfaceFromJson(Map<String, dynamic> json) => Surface(
       const [],
   ambiances:
       (json['ambiances'] as Map<String, dynamic>?)?.map(
-        (k, e) =>
-            MapEntry(k, SoundReference.fromJson(e as Map<String, dynamic>)),
+        (k, e) => MapEntry(k, SoundReference.fromJson(e as String)),
       ) ??
       const {},
 );

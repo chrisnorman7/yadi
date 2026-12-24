@@ -12,6 +12,9 @@ GameMap _$GameMapFromJson(Map<String, dynamic> json) => GameMap(
   weatherSystemIds: (json['weatherSystemIds'] as List<dynamic>)
       .map((e) => e as String)
       .toList(),
+  music: json['music'] == null
+      ? null
+      : SoundReference.fromJson(json['music'] as String),
   offsetX: (json['offsetX'] as num?)?.toInt() ?? 0,
   offsetY: (json['offsetY'] as num?)?.toInt() ?? 0,
 );
@@ -20,6 +23,7 @@ Map<String, dynamic> _$GameMapToJson(GameMap instance) => <String, dynamic>{
   'id': instance.id,
   'surfaceId': instance.surfaceId,
   'weatherSystemIds': instance.weatherSystemIds,
+  'music': instance.music,
   'offsetX': instance.offsetX,
   'offsetY': instance.offsetY,
 };

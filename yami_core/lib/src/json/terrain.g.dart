@@ -16,8 +16,7 @@ Terrain _$TerrainFromJson(Map<String, dynamic> json) => Terrain(
   canShoot: json['canShoot'] as bool? ?? true,
   footstepSounds:
       (json['footstepSounds'] as Map<String, dynamic>?)?.map(
-        (k, e) =>
-            MapEntry(k, SoundReference.fromJson(e as Map<String, dynamic>)),
+        (k, e) => MapEntry(k, SoundReference.fromJson(e as String)),
       ) ??
       const {},
 );

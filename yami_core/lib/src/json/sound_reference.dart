@@ -1,20 +1,13 @@
-import 'package:json_annotation/json_annotation.dart';
+const _separator = '|';
 
-part 'sound_reference.g.dart';
-
-/// A reference t a sound.
-@JsonSerializable()
+/// A reference to a sound.
 class SoundReference {
   /// Create an instance.
   const SoundReference({required this.path, required this.volume});
 
   /// Create an instance from a JSON object.
-  factory SoundReference.fromJson(Map<String, dynamic> json) =>
-      _$SoundReferenceFromJson(json);
-
-  /// Create an instance from [input].
-  factory SoundReference.fromString(String input, {String separator = '|'}) {
-    final parts = input.split(separator);
+  factory SoundReference.fromJson(String input) {
+    final parts = input.split(_separator);
     if (parts.length > 2) {
       throw FormatException(input);
     }
@@ -36,7 +29,10 @@ class SoundReference {
   final double volume;
 
   /// Convert an instance to JSON.
-  Map<String, dynamic> toJson() => _$SoundReferenceToJson(this);
+  String toJson() {
+    final v = (volume * 100).floor();
+    return '$path$v';
+  }
 
   /// Provide a sensible hash code.
   @override

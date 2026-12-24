@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:path/path.dart' as path;
 import 'package:yami_core/yami_core.dart';
 import 'package:yaml/yaml.dart';
 
@@ -15,6 +16,18 @@ Map<String, dynamic> yamlToMap(String yaml) {
   final json = jsonEncode(document);
   final map = jsonDecode(json);
   return map as Map<String, dynamic>;
+}
+
+/// A function for loading items from a [filename], using a [loader].
+T load<T>({
+  required FileLoader loadFile,
+  required String filename,
+  required T Function(Map<String, dynamic> json) loader,
+}) {
+  final yaml = loadFile(filename);
+  final json = yamlToMap(yaml);
+  json['id'] = path.basenameWithoutExtension(filename);
+  return loader(json);
 }
 
 /// Holds data for a YAMI game.
@@ -33,21 +46,33 @@ class YamiContext {
     required GetFilenames getTerrainFilenames,
     required GetFilenames getGameMapFilenames,
   }) {
-    T load<T>(String filename, T Function(Map<String, dynamic> json) loader) {
-      final yaml = loadFile(filename);
-      final json = yamlToMap(yaml);
-      return loader(json);
-    }
-
     final weatherSystemIds = getWeatherSystemFilenames();
     final weatherSystems = weatherSystemIds
-        .map((filename) => load(filename, WeatherSystem.fromJson))
+        .map(
+          (filename) => load(
+            loadFile: loadFile,
+            filename: filename,
+            loader: WeatherSystem.fromJson,
+          ),
+        )
         .toList();
     final terrains = getTerrainFilenames()
-        .map((filename) => load(filename, Terrain.fromJson))
+        .map(
+          (filename) => load(
+            loadFile: loadFile,
+            filename: filename,
+            loader: Terrain.fromJson,
+          ),
+        )
         .toList();
     final gameMaps = getGameMapFilenames()
-        .map((filename) => load(filename, GameMap.fromJson))
+        .map(
+          (filename) => load(
+            loadFile: loadFile,
+            filename: filename,
+            loader: GameMap.fromJson,
+          ),
+        )
         .toList();
     return YamiContext(
       weatherSystems: weatherSystems,
