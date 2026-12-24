@@ -18,7 +18,9 @@ Map<String, dynamic> yamlToMap(String yaml) {
   return map as Map<String, dynamic>;
 }
 
-/// A function for loading items from a [filename], using a [loader].
+/// Using [loadFile], get a string which can be passed through [yamlToMap] to
+/// make a [Map]. An `id` will be added to the JSON, before it is passed through
+/// [loader].
 T load<T>({
   required FileLoader loadFile,
   required String filename,
