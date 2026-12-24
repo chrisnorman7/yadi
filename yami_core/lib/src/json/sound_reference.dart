@@ -1,4 +1,4 @@
-const _separator = '|';
+const _separator = ':';
 
 /// A reference to a sound.
 class SoundReference {
@@ -31,7 +31,7 @@ class SoundReference {
   /// Convert an instance to JSON.
   String toJson() {
     final v = (volume * 100).floor();
-    return '$path$v';
+    return '$path$_separator$v';
   }
 
   /// Provide a sensible hash code.

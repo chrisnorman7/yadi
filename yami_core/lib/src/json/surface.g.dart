@@ -11,7 +11,7 @@ Surface _$SurfaceFromJson(Map<String, dynamic> json) => Surface(
   terrainId: json['terrainId'] as String,
   label: json['label'] as String? ?? 'Untitled surface',
   maxX: (json['maxX'] as num?)?.toInt() ?? 100,
-  maxY: (json['maxY'] as num?)?.toInt() ?? 0,
+  maxY: (json['maxY'] as num?)?.toInt() ?? 100,
   children:
       (json['children'] as List<dynamic>?)
           ?.map((e) => ChildSurface.fromJson(e as Map<String, dynamic>))

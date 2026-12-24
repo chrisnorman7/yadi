@@ -12,7 +12,7 @@ class Surface {
     required this.terrainId,
     this.label = 'Untitled surface',
     this.maxX = 100,
-    this.maxY = 0,
+    this.maxY = 100,
     this.children = const [],
     this.ambiances = const {},
     this.defaultAmbiance,

@@ -1,6 +1,7 @@
 // ignore_for_file: avoid_print
 
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:yami_core/yami_core.dart';
 
@@ -39,6 +40,7 @@ void main() {
   final walls = Surface(
     id: 'wall',
     terrainId: wallTerrain.id,
+    label: 'Walls',
     maxX: 102,
     maxY: 102,
     children: [ChildSurface(id: square.id, x: 1, y: 1)],
@@ -55,6 +57,12 @@ void main() {
     surfaces: [walls, square],
     gameMaps: [map],
   );
-  print(_encoder.convert(walls));
-  print(context);
+  print(_encoder.convert(square));
+  final tile = context.getTileAt(gameMap: map, coordinates: const Point(3, 3));
+  for (final span in tile.surfaces) {
+    final start = span.start;
+    final end = span.end;
+    final surface = span.surface;
+    print('${surface.label}: $start -> $end.');
+  }
 }

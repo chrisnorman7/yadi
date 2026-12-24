@@ -139,8 +139,11 @@ class YamiContext {
           'Invalid coordinates for ${gameMap.id}: $coordinates.',
         );
       }
-      currentSurface = outerSurface;
-      surfaces.add(outerSurface);
+      return getTileAt(
+        gameMap: gameMap,
+        coordinates: coordinates,
+        surfaces: [outerSurface],
+      );
     } else {
       outerSurface = surfaces.first;
       currentSurface = surfaces.last;
