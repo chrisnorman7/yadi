@@ -5,8 +5,11 @@ import 'package:path/path.dart' as path;
 import 'package:yami_core/yami_core.dart';
 import 'package:yaml/yaml.dart';
 
-/// The type of a function which provides a list of filenames.
-typedef GetFilenames = List<String> Function();
+/// The type of a function which provides a list of ID's.
+///
+/// In a real app, the ID's will be either a filename (like
+/// `maps/station/terrains/sand.yaml`), or an asset key in a Flutter app.
+typedef GetIds = List<String> Function();
 
 /// The type of a function which returns the contents of a single file.
 typedef FileLoader = String Function(String id);
@@ -22,7 +25,7 @@ Map<String, dynamic> yamlToMap(String yaml) {
 /// Using [loadFile], get a string which can be passed through [yamlToMap] to
 /// make a [Map]. An `id` will be added to the JSON, before it is passed through
 /// [loader].
-T loadJson<T>({
+T loadYamlObject<T>({
   required FileLoader loadFile,
   required String filename,
   required T Function(Map<String, dynamic> json) loader,
@@ -46,15 +49,15 @@ class YamiContext {
   /// Create an instance from YAML files.
   factory YamiContext.fromYaml({
     required FileLoader loadFile,
-    required GetFilenames getWeatherSystemFilenames,
-    required GetFilenames getTerrainFilenames,
-    required GetFilenames getSurfaceFilenames,
-    required GetFilenames getGameMapFilenames,
+    required GetIds getWeatherSystemFilenames,
+    required GetIds getTerrainFilenames,
+    required GetIds getSurfaceFilenames,
+    required GetIds getGameMapFilenames,
   }) {
     final weatherSystemIds = getWeatherSystemFilenames();
     final weatherSystems = weatherSystemIds
         .map(
-          (filename) => loadJson(
+          (filename) => loadYamlObject(
             loadFile: loadFile,
             filename: filename,
             loader: WeatherSystem.fromJson,
@@ -63,7 +66,7 @@ class YamiContext {
         .toList();
     final terrains = getTerrainFilenames()
         .map(
-          (filename) => loadJson(
+          (filename) => loadYamlObject(
             loadFile: loadFile,
             filename: filename,
             loader: Terrain.fromJson,
@@ -72,7 +75,7 @@ class YamiContext {
         .toList();
     final surfaces = getSurfaceFilenames()
         .map(
-          (filename) => loadJson(
+          (filename) => loadYamlObject(
             loadFile: loadFile,
             filename: filename,
             loader: Surface.fromJson,
@@ -81,7 +84,7 @@ class YamiContext {
         .toList();
     final gameMaps = getGameMapFilenames()
         .map(
-          (filename) => loadJson(
+          (filename) => loadYamlObject(
             loadFile: loadFile,
             filename: filename,
             loader: GameMap.fromJson,
@@ -96,7 +99,7 @@ class YamiContext {
     );
   }
 
-  /// The weather systems which this game knows about.
+  /// The weather systems which this context knows about.
   final List<WeatherSystem> weatherSystems;
 
   /// The terrain types which this context knows about.
@@ -105,7 +108,7 @@ class YamiContext {
   /// The surfaces which this context knows about.
   final List<Surface> surfaces;
 
-  /// The game maps which this game knows about.
+  /// The game maps which this context knows about.
   final List<GameMap> gameMaps;
 
   /// Get a weather system by its [id].
@@ -127,10 +130,9 @@ class YamiContext {
     required Point<int> coordinates,
     List<SurfaceSpan> surfaces = const [],
   }) {
-    final SurfaceSpan outerSurface;
     final SurfaceSpan currentSurface;
     if (surfaces.isEmpty) {
-      outerSurface = SurfaceSpan(
+      final outerSurface = SurfaceSpan(
         surface: getSurface(gameMap.outerSurface.id),
         start: gameMap.startCoordinates,
       );
@@ -145,7 +147,6 @@ class YamiContext {
         surfaces: [outerSurface],
       );
     } else {
-      outerSurface = surfaces.first;
       currentSurface = surfaces.last;
     }
     for (final child in currentSurface.surface.children) {
