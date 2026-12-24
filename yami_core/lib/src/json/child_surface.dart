@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:json_annotation/json_annotation.dart';
 import 'package:yami_core/src/json/_json.dart';
 
@@ -16,11 +18,15 @@ class ChildSurface {
   /// The ID of the child [Surface].
   final String id;
 
-  /// The x coordinate of the child [Surface].
+  /// The starting x coordinate of the child [Surface].
   final int x;
 
-  /// The y coordinate of the child [Surface].
+  /// The starting y coordinate of the child [Surface].
   final int y;
+
+  /// The coordinates for this child.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  Point<int> get coordinates => Point(x, y);
 
   /// Convert an instance to JSON.
   Map<String, dynamic> toJson() => _$ChildSurfaceToJson(this);

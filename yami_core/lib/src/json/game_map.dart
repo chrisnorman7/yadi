@@ -1,5 +1,7 @@
+import 'dart:math';
+
 import 'package:json_annotation/json_annotation.dart';
-import 'package:yami_core/src/json/_json.dart';
+import 'package:yami_core/yami_core.dart';
 
 part 'game_map.g.dart';
 
@@ -11,12 +13,10 @@ part 'game_map.g.dart';
 class GameMap {
   /// Create an instance.
   const GameMap({
-    required this.surfaceId,
     required this.id,
+    required this.outerSurface,
     required this.weatherSystemIds,
     this.music,
-    this.offsetX = 0,
-    this.offsetY = 0,
     this.defaultFacing = 0,
     this.startX = 0,
     this.startY = 0,
@@ -29,8 +29,12 @@ class GameMap {
   /// The ID of this map.
   final String id;
 
-  /// The ID of the top-level [Surface] which makes up this map.
-  final String surfaceId;
+  /// The outer most [Surface] which makes up this map.
+  final ChildSurface outerSurface;
+
+  /// The minimum coordinates on this map.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  Point<int> get startCoordinates => Point(outerSurface.x, outerSurface.y);
 
   /// The ID's of the possible [WeatherSystem]s which will be used on this map.
   final List<String> weatherSystemIds;
@@ -39,12 +43,6 @@ class GameMap {
   ///
   /// If [music] is `null`, then no music will be played.
   final SoundReference? music;
-
-  /// The offset for the X coordinate of this map.
-  final int offsetX;
-
-  /// The offset for the Y coordinate of this map.
-  final int offsetY;
 
   /// The default direction for the player to face.
   final int defaultFacing;

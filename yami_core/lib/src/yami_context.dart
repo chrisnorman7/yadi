@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:path/path.dart' as path;
 import 'package:yami_core/yami_core.dart';
@@ -38,6 +39,7 @@ class YamiContext {
   const YamiContext({
     required this.weatherSystems,
     required this.terrains,
+    required this.surfaces,
     required this.gameMaps,
   });
 
@@ -46,6 +48,7 @@ class YamiContext {
     required FileLoader loadFile,
     required GetFilenames getWeatherSystemFilenames,
     required GetFilenames getTerrainFilenames,
+    required GetFilenames getSurfaceFilenames,
     required GetFilenames getGameMapFilenames,
   }) {
     final weatherSystemIds = getWeatherSystemFilenames();
@@ -67,6 +70,15 @@ class YamiContext {
           ),
         )
         .toList();
+    final surfaces = getSurfaceFilenames()
+        .map(
+          (filename) => loadJson(
+            loadFile: loadFile,
+            filename: filename,
+            loader: Surface.fromJson,
+          ),
+        )
+        .toList();
     final gameMaps = getGameMapFilenames()
         .map(
           (filename) => loadJson(
@@ -79,6 +91,7 @@ class YamiContext {
     return YamiContext(
       weatherSystems: weatherSystems,
       terrains: terrains,
+      surfaces: surfaces,
       gameMaps: gameMaps,
     );
   }
@@ -89,6 +102,59 @@ class YamiContext {
   /// The terrain types which this context knows about.
   final List<Terrain> terrains;
 
+  /// The surfaces which this context knows about.
+  final List<Surface> surfaces;
+
   /// The game maps which this game knows about.
   final List<GameMap> gameMaps;
+
+  /// Get a weather system by its [id].
+  WeatherSystem getWeatherSystem(String id) =>
+      weatherSystems.firstWhere((w) => w.id == id);
+
+  /// Get the terrain by its [id].
+  Terrain getTerrain(String id) => terrains.firstWhere((t) => t.id == id);
+
+  /// Get a surface by its [id].
+  Surface getSurface(String id) => surfaces.firstWhere((s) => s.id == id);
+
+  /// Get a game map by its [id].
+  GameMap getGameMap(String id) => gameMaps.firstWhere((g) => g.id == id);
+
+  /// Get a [GameMapTile] for the given [gameMap] at the given [coordinates].
+  GameMapTile getTileAt({
+    required GameMap gameMap,
+    required Point<int> coordinates,
+    List<SurfaceSpan> surfaces = const [],
+  }) {
+    final SurfaceSpan outerSurface;
+    final SurfaceSpan currentSurface;
+    if (surfaces.isEmpty) {
+      outerSurface = SurfaceSpan(
+        surface: getSurface(gameMap.outerSurface.id),
+        start: gameMap.startCoordinates,
+      );
+      if (!outerSurface.spansCoordinates(coordinates)) {
+        throw StateError(
+          'Invalid coordinates for ${gameMap.id}: $coordinates.',
+        );
+      }
+      currentSurface = outerSurface;
+      surfaces.add(outerSurface);
+    } else {
+      outerSurface = surfaces.first;
+      currentSurface = surfaces.last;
+    }
+    for (final child in currentSurface.surface.children) {
+      final span = currentSurface.getChildSpan(getSurface(child.id));
+      if (span.spansCoordinates(coordinates)) {
+        return getTileAt(
+          gameMap: gameMap,
+          coordinates: coordinates,
+          surfaces: [...surfaces, span],
+        );
+      }
+    }
+    return GameMapTile(surfaces: surfaces);
+  }
 }

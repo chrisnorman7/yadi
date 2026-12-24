@@ -44,16 +44,15 @@ void main() {
     children: [ChildSurface(id: square.id, x: 1, y: 1)],
   );
   final map = GameMap(
-    surfaceId: walls.id,
+    outerSurface: ChildSurface(id: walls.id, x: -1, y: -1),
     id: 'village_square',
     weatherSystemIds: [sun.id, rain.id, thunder.id],
     music: const SoundReference(path: 'music/village.mp3', volume: 0.1),
-    offsetX: 1,
-    offsetY: 1,
   );
   final context = YamiContext(
     weatherSystems: [sun, rain, thunder],
     terrains: [wallTerrain, concreteTerrain],
+    surfaces: [walls, square],
     gameMaps: [map],
   );
   print(_encoder.convert(walls));
