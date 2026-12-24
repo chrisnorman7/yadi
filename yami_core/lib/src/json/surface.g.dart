@@ -22,6 +22,9 @@ Surface _$SurfaceFromJson(Map<String, dynamic> json) => Surface(
         (k, e) => MapEntry(k, SoundReference.fromJson(e as String)),
       ) ??
       const {},
+  defaultAmbiance: json['defaultAmbiance'] == null
+      ? null
+      : SoundReference.fromJson(json['defaultAmbiance'] as String),
 );
 
 Map<String, dynamic> _$SurfaceToJson(Surface instance) => <String, dynamic>{
@@ -32,4 +35,5 @@ Map<String, dynamic> _$SurfaceToJson(Surface instance) => <String, dynamic>{
   'maxY': instance.maxY,
   'children': instance.children,
   'ambiances': instance.ambiances,
+  'defaultAmbiance': instance.defaultAmbiance,
 };

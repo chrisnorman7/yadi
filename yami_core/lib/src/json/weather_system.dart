@@ -11,7 +11,7 @@ class WeatherSystem {
   const WeatherSystem({
     required this.id,
     this.minDuration = const Duration(minutes: 20),
-    this.durationOffset = Duration.zero,
+    this.durationOffset = const Duration(minutes: 5),
     this.nextId,
     this.startSound,
     this.endSound,

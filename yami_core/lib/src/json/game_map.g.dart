@@ -17,6 +17,9 @@ GameMap _$GameMapFromJson(Map<String, dynamic> json) => GameMap(
       : SoundReference.fromJson(json['music'] as String),
   offsetX: (json['offsetX'] as num?)?.toInt() ?? 0,
   offsetY: (json['offsetY'] as num?)?.toInt() ?? 0,
+  defaultFacing: (json['defaultFacing'] as num?)?.toInt() ?? 0,
+  startX: (json['startX'] as num?)?.toInt() ?? 0,
+  startY: (json['startY'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$GameMapToJson(GameMap instance) => <String, dynamic>{
@@ -26,4 +29,7 @@ Map<String, dynamic> _$GameMapToJson(GameMap instance) => <String, dynamic>{
   'music': instance.music,
   'offsetX': instance.offsetX,
   'offsetY': instance.offsetY,
+  'defaultFacing': instance.defaultFacing,
+  'startX': instance.startX,
+  'startY': instance.startY,
 };

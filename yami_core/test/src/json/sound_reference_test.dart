@@ -4,10 +4,7 @@ import 'package:yami_core/yami_core.dart';
 void main() {
   group('SoundReference', () {
     test('Valid input', () {
-      expect(
-        SoundReference.fromJson('a'),
-        const SoundReference(path: 'a', volume: 0.7),
-      );
+      expect(SoundReference.fromJson('a'), const SoundReference(path: 'a'));
       expect(
         SoundReference.fromJson('b|80'),
         const SoundReference(path: 'b', volume: 0.8),

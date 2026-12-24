@@ -3,7 +3,7 @@ const _separator = '|';
 /// A reference to a sound.
 class SoundReference {
   /// Create an instance.
-  const SoundReference({required this.path, required this.volume});
+  const SoundReference({required this.path, this.volume = 0.7});
 
   /// Create an instance from a JSON object.
   factory SoundReference.fromJson(String input) {
@@ -15,7 +15,7 @@ class SoundReference {
       throw FormatException(parts.first);
     }
     if (parts.length == 1) {
-      return SoundReference(path: parts.single, volume: 0.7);
+      return SoundReference(path: parts.single);
     }
     final path = parts.first;
     final volume = int.parse(parts.last);

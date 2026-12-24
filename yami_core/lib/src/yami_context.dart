@@ -21,7 +21,7 @@ Map<String, dynamic> yamlToMap(String yaml) {
 /// Using [loadFile], get a string which can be passed through [yamlToMap] to
 /// make a [Map]. An `id` will be added to the JSON, before it is passed through
 /// [loader].
-T load<T>({
+T loadJson<T>({
   required FileLoader loadFile,
   required String filename,
   required T Function(Map<String, dynamic> json) loader,
@@ -51,7 +51,7 @@ class YamiContext {
     final weatherSystemIds = getWeatherSystemFilenames();
     final weatherSystems = weatherSystemIds
         .map(
-          (filename) => load(
+          (filename) => loadJson(
             loadFile: loadFile,
             filename: filename,
             loader: WeatherSystem.fromJson,
@@ -60,7 +60,7 @@ class YamiContext {
         .toList();
     final terrains = getTerrainFilenames()
         .map(
-          (filename) => load(
+          (filename) => loadJson(
             loadFile: loadFile,
             filename: filename,
             loader: Terrain.fromJson,
@@ -69,7 +69,7 @@ class YamiContext {
         .toList();
     final gameMaps = getGameMapFilenames()
         .map(
-          (filename) => load(
+          (filename) => loadJson(
             loadFile: loadFile,
             filename: filename,
             loader: GameMap.fromJson,

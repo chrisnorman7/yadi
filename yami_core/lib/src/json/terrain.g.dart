@@ -8,10 +8,20 @@ part of 'terrain.dart';
 
 Terrain _$TerrainFromJson(Map<String, dynamic> json) => Terrain(
   id: json['id'] as String,
-  stepLengths: Map<String, int>.from(json['stepLengths'] as Map),
-  footstepIntervals: (json['footstepIntervals'] as Map<String, dynamic>).map(
-    (k, e) => MapEntry(k, Duration(microseconds: (e as num).toInt())),
-  ),
+  stepLengths:
+      (json['stepLengths'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toDouble()),
+      ) ??
+      const {},
+  defaultStepLength: (json['defaultStepLength'] as num?)?.toDouble() ?? 1.0,
+  stepIntervals:
+      (json['stepIntervals'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, Duration(microseconds: (e as num).toInt())),
+      ) ??
+      const {},
+  defaultStepInterval: json['defaultStepInterval'] == null
+      ? const Duration(milliseconds: 500)
+      : Duration(microseconds: (json['defaultStepInterval'] as num).toInt()),
   canWalk: json['canWalk'] as bool? ?? true,
   canShoot: json['canShoot'] as bool? ?? true,
   footstepSounds:
@@ -19,6 +29,9 @@ Terrain _$TerrainFromJson(Map<String, dynamic> json) => Terrain(
         (k, e) => MapEntry(k, SoundReference.fromJson(e as String)),
       ) ??
       const {},
+  defaultFootstepSound: json['defaultFootstepSound'] == null
+      ? null
+      : SoundReference.fromJson(json['defaultFootstepSound'] as String),
 );
 
 Map<String, dynamic> _$TerrainToJson(Terrain instance) => <String, dynamic>{
@@ -26,8 +39,11 @@ Map<String, dynamic> _$TerrainToJson(Terrain instance) => <String, dynamic>{
   'canWalk': instance.canWalk,
   'canShoot': instance.canShoot,
   'stepLengths': instance.stepLengths,
+  'defaultStepLength': instance.defaultStepLength,
   'footstepSounds': instance.footstepSounds,
-  'footstepIntervals': instance.footstepIntervals.map(
+  'defaultFootstepSound': instance.defaultFootstepSound,
+  'stepIntervals': instance.stepIntervals.map(
     (k, e) => MapEntry(k, e.inMicroseconds),
   ),
+  'defaultStepInterval': instance.defaultStepInterval.inMicroseconds,
 };

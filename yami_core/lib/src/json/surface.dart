@@ -15,6 +15,7 @@ class Surface {
     this.maxY = 0,
     this.children = const [],
     this.ambiances = const {},
+    this.defaultAmbiance,
   });
 
   /// Create an instance from a JSON object.
@@ -42,9 +43,15 @@ class Surface {
   /// The ambiances for this surface.
   ///
   /// The keys of [ambiances] are the ID's of [WeatherSystem]s. If the current
-  /// [WeatherSystem] is not found in the [ambiances] map, then no ambiance will
-  /// be played.
+  /// [WeatherSystem] is not found in the [ambiances] map, then
+  /// [defaultAmbiance] will be played.
   final Map<String, SoundReference> ambiances;
+
+  /// The default ambiance.
+  ///
+  /// If [defaultAmbiance] is `null`, and the ID of the current [WeatherSystem]
+  /// is not found in [ambiances] then this [Surface] will have no ambiance.
+  final SoundReference? defaultAmbiance;
 
   /// Convert an instance to JSON.
   Map<String, dynamic> toJson() => _$SurfaceToJson(this);

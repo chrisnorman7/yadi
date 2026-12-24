@@ -17,6 +17,9 @@ class GameMap {
     this.music,
     this.offsetX = 0,
     this.offsetY = 0,
+    this.defaultFacing = 0,
+    this.startX = 0,
+    this.startY = 0,
   });
 
   /// Create an instance from a JSON object.
@@ -42,6 +45,15 @@ class GameMap {
 
   /// The offset for the Y coordinate of this map.
   final int offsetY;
+
+  /// The default direction for the player to face.
+  final int defaultFacing;
+
+  /// The starting x coordinate for players.
+  final int startX;
+
+  /// The starting y coordinate for players.
+  final int startY;
 
   /// Convert an instance to JSON.
   Map<String, dynamic> toJson() => _$GameMapToJson(this);

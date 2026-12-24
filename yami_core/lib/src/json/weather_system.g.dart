@@ -13,7 +13,7 @@ WeatherSystem _$WeatherSystemFromJson(Map<String, dynamic> json) =>
           ? const Duration(minutes: 20)
           : Duration(microseconds: (json['minDuration'] as num).toInt()),
       durationOffset: json['durationOffset'] == null
-          ? Duration.zero
+          ? const Duration(minutes: 5)
           : Duration(microseconds: (json['durationOffset'] as num).toInt()),
       nextId: json['nextId'] as String?,
       startSound: json['startSound'] == null
