@@ -74,9 +74,11 @@ class Terrain {
   ///
   /// If the ID of the current [WeatherSystem ] cannot be found in
   /// [stepIntervals], then [defaultStepInterval] will be used.
+  @DurationMapConverter()
   final Map<String, Duration> stepIntervals;
 
   /// The default step interval.
+  @DurationConverter()
   final Duration defaultStepInterval;
 
   /// Convert an instance to JSON.

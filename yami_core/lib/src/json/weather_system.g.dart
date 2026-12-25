@@ -11,10 +11,12 @@ WeatherSystem _$WeatherSystemFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       minDuration: json['minDuration'] == null
           ? const Duration(minutes: 20)
-          : Duration(microseconds: (json['minDuration'] as num).toInt()),
+          : const DurationConverter().fromJson(json['minDuration'] as String),
       durationOffset: json['durationOffset'] == null
           ? const Duration(minutes: 5)
-          : Duration(microseconds: (json['durationOffset'] as num).toInt()),
+          : const DurationConverter().fromJson(
+              json['durationOffset'] as String,
+            ),
       nextId: json['nextId'] as String?,
       startSound: json['startSound'] == null
           ? null
@@ -29,13 +31,14 @@ WeatherSystem _$WeatherSystemFromJson(Map<String, dynamic> json) =>
           const [],
     );
 
-Map<String, dynamic> _$WeatherSystemToJson(WeatherSystem instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'minDuration': instance.minDuration.inMicroseconds,
-      'durationOffset': instance.durationOffset.inMicroseconds,
-      'nextId': instance.nextId,
-      'startSound': instance.startSound,
-      'endSound': instance.endSound,
-      'randomSounds': instance.randomSounds,
-    };
+Map<String, dynamic> _$WeatherSystemToJson(
+  WeatherSystem instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'minDuration': const DurationConverter().toJson(instance.minDuration),
+  'durationOffset': const DurationConverter().toJson(instance.durationOffset),
+  'nextId': instance.nextId,
+  'startSound': instance.startSound,
+  'endSound': instance.endSound,
+  'randomSounds': instance.randomSounds,
+};

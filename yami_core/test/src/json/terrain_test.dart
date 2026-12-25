@@ -25,8 +25,8 @@ void main() {
         'canShoot': false,
         'stepLengths': {'run': 2.5},
         'defaultStepLength': 0.5,
-        'stepIntervals': {'run': 250000},
-        'defaultStepInterval': 750000,
+        'stepIntervals': {'run': '250ms'},
+        'defaultStepInterval': '750ms',
         'footstepSounds': {'run': 'run*.wav:40'},
         'defaultFootstepSound': 'step*.wav',
       });
@@ -43,6 +43,15 @@ void main() {
         terrain.defaultFootstepSound,
         const SoundReference(path: 'step*.wav'),
       );
+    });
+
+    test('Durations are dumped as strings', () {
+      final json = const Terrain(
+        id: 'a',
+        stepIntervals: {'run': Duration(milliseconds: 250)},
+      ).toJson();
+      expect(json['defaultStepInterval'], '500ms');
+      expect(json['stepIntervals'], {'run': '250ms'});
     });
 
     test('Round trip', () {

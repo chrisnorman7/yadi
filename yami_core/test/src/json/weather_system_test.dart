@@ -19,13 +19,13 @@ void main() {
     test('fromJson with all fields', () {
       final weather = WeatherSystem.fromJson({
         'id': 'rain',
-        'minDuration': const Duration(minutes: 1).inMicroseconds,
-        'durationOffset': const Duration(seconds: 10).inMicroseconds,
+        'minDuration': '1m',
+        'durationOffset': '10s',
         'nextId': 'thunder',
         'startSound': 'start.wav',
         'endSound': 'end.wav:30',
         'randomSounds': [
-          {'sound': 'drip.wav', 'minDuration': 1000000},
+          {'sound': 'drip.wav', 'minDuration': '1s'},
         ],
       });
       expect(weather.minDuration, const Duration(minutes: 1));
@@ -41,6 +41,19 @@ void main() {
       expect(
         weather.randomSounds.single.minDuration,
         const Duration(seconds: 1),
+      );
+    });
+
+    test('Durations are dumped as strings', () {
+      final json = const WeatherSystem(id: 'a').toJson();
+      expect(json['minDuration'], '20m');
+      expect(json['durationOffset'], '5m');
+    });
+
+    test('Invalid duration throws FormatException', () {
+      expect(
+        () => WeatherSystem.fromJson({'id': 'a', 'minDuration': 'soon'}),
+        throwsFormatException,
       );
     });
 

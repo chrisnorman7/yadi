@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:yami_core/src/json/duration_converters.dart';
 import 'package:yami_core/src/json/random_sound.dart';
 import 'package:yami_core/src/json/sound_reference.dart';
 
@@ -26,6 +27,7 @@ class WeatherSystem {
   final String id;
 
   /// The minimum time this weather system will last.
+  @DurationConverter()
   final Duration minDuration;
 
   /// The [Duration] to add to [minDuration] to get the time when this weather
@@ -33,6 +35,7 @@ class WeatherSystem {
   ///
   /// If [durationOffset] is `Duration.zero`, then the weather system will last
   /// exactly [minDuration].
+  @DurationConverter()
   final Duration durationOffset;
 
   /// The ID of the weather system to occur after this one.

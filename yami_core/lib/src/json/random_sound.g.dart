@@ -8,15 +8,17 @@ part of 'random_sound.dart';
 
 RandomSound _$RandomSoundFromJson(Map<String, dynamic> json) => RandomSound(
   sound: SoundReference.fromJson(json['sound'] as String),
-  minDuration: Duration(microseconds: (json['minDuration'] as num).toInt()),
+  minDuration: const DurationConverter().fromJson(
+    json['minDuration'] as String,
+  ),
   maxDuration: json['maxDuration'] == null
       ? Duration.zero
-      : Duration(microseconds: (json['maxDuration'] as num).toInt()),
+      : const DurationConverter().fromJson(json['maxDuration'] as String),
 );
 
 Map<String, dynamic> _$RandomSoundToJson(RandomSound instance) =>
     <String, dynamic>{
       'sound': instance.sound,
-      'minDuration': instance.minDuration.inMicroseconds,
-      'maxDuration': instance.maxDuration.inMicroseconds,
+      'minDuration': const DurationConverter().toJson(instance.minDuration),
+      'maxDuration': const DurationConverter().toJson(instance.maxDuration),
     };

@@ -14,14 +14,16 @@ Terrain _$TerrainFromJson(Map<String, dynamic> json) => Terrain(
       ) ??
       const {},
   defaultStepLength: (json['defaultStepLength'] as num?)?.toDouble() ?? 1.0,
-  stepIntervals:
-      (json['stepIntervals'] as Map<String, dynamic>?)?.map(
-        (k, e) => MapEntry(k, Duration(microseconds: (e as num).toInt())),
-      ) ??
-      const {},
+  stepIntervals: json['stepIntervals'] == null
+      ? const {}
+      : const DurationMapConverter().fromJson(
+          json['stepIntervals'] as Map<String, dynamic>,
+        ),
   defaultStepInterval: json['defaultStepInterval'] == null
       ? const Duration(milliseconds: 500)
-      : Duration(microseconds: (json['defaultStepInterval'] as num).toInt()),
+      : const DurationConverter().fromJson(
+          json['defaultStepInterval'] as String,
+        ),
   canWalk: json['canWalk'] as bool? ?? true,
   canShoot: json['canShoot'] as bool? ?? true,
   footstepSounds:
@@ -42,8 +44,8 @@ Map<String, dynamic> _$TerrainToJson(Terrain instance) => <String, dynamic>{
   'defaultStepLength': instance.defaultStepLength,
   'footstepSounds': instance.footstepSounds,
   'defaultFootstepSound': instance.defaultFootstepSound,
-  'stepIntervals': instance.stepIntervals.map(
-    (k, e) => MapEntry(k, e.inMicroseconds),
+  'stepIntervals': const DurationMapConverter().toJson(instance.stepIntervals),
+  'defaultStepInterval': const DurationConverter().toJson(
+    instance.defaultStepInterval,
   ),
-  'defaultStepInterval': instance.defaultStepInterval.inMicroseconds,
 };

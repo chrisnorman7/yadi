@@ -8,8 +8,8 @@ void main() {
     test('fromJson', () {
       final sound = RandomSound.fromJson({
         'sound': 'thunder*.wav:50',
-        'minDuration': const Duration(seconds: 2).inMicroseconds,
-        'maxDuration': const Duration(seconds: 5).inMicroseconds,
+        'minDuration': '2s',
+        'maxDuration': '5s',
       });
       expect(
         sound.sound,
@@ -20,9 +20,18 @@ void main() {
     });
 
     test('Default maxDuration', () {
-      final sound = RandomSound.fromJson({'sound': 'a', 'minDuration': 1000});
+      final sound = RandomSound.fromJson({'sound': 'a', 'minDuration': '1ms'});
       expect(sound.minDuration, const Duration(milliseconds: 1));
       expect(sound.maxDuration, Duration.zero);
+    });
+
+    test('Durations are dumped as strings', () {
+      final json = const RandomSound(
+        sound: SoundReference(path: 'a'),
+        minDuration: Duration(minutes: 1, seconds: 30),
+      ).toJson();
+      expect(json['minDuration'], '1m 30s');
+      expect(json['maxDuration'], '0s');
     });
 
     test('Round trip', () {

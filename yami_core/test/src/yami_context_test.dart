@@ -145,7 +145,7 @@ void main() {
     test('Builds every collection', () {
       final files = {
         'weather/rain.yaml': 'nextId: sun\nstartSound: rain.wav:50',
-        'weather/sun.yaml': 'minDuration: 1000000',
+        'weather/sun.yaml': 'minDuration: 1s',
         'terrains/wall.yaml': 'canWalk: false',
         'surfaces/walls.yaml': '''
 terrainId: wall
