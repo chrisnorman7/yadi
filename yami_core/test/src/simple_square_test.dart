@@ -61,31 +61,23 @@ void main() {
     );
     expect(Point(gameMap.startX, gameMap.startY), const Point(5, 5));
 
-    for (var y = 0; y <= 11; y++) {
-      for (var x = 0; x <= 11; x++) {
+    for (var y = 0; y <= 12; y++) {
+      for (var x = 0; x <= 15; x++) {
         final tile = context.getTileAt(
           gameMap: gameMap,
           coordinates: Point(x, y),
         );
-        final isWall = x == 0 || x == 11 || y == 0 || y == 11;
-        expect(
-          tile.terrains.every((terrain) => terrain.canWalk),
-          !isWall,
-          reason: 'at ($x, $y)',
-        );
-        expect(
-          tile.terrains.every((terrain) => terrain.canShoot),
-          !isWall,
-          reason: 'at ($x, $y)',
-        );
+        final isWall = x == 0 || x == 15 || y == 0 || y == 12;
+        expect(tile.terrain.canWalk, !isWall, reason: 'at ($x, $y)');
+        expect(tile.terrain.canShoot, !isWall, reason: 'at ($x, $y)');
       }
     }
 
     for (final coordinates in [
       const Point(-1, 0),
-      const Point(12, 0),
+      const Point(16, 0),
       const Point(0, -1),
-      const Point(0, 12),
+      const Point(0, 13),
     ]) {
       expect(
         () => context.getTileAt(gameMap: gameMap, coordinates: coordinates),

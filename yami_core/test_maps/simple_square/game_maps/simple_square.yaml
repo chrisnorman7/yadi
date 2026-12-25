@@ -1,5 +1,5 @@
 outerSurface:
-  id: square
+  id: walls
 weatherSystemIds:
   - normal
 music: sounds/music/square.ogg:20

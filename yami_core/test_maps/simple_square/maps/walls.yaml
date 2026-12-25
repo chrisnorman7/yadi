@@ -1,4 +1,8 @@
-label: North wall
+label: Walls
 terrainId: wall
-maxX: 11
-maxY: 0
+maxX: 15
+maxY: 12
+children:
+  - id: square
+    x: 1
+    y: 1
