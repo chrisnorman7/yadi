@@ -1,0 +1,7 @@
+minDuration: 20m
+durationOffset: 5m
+startSound: sounds/weather/breeze_start.wav:50
+randomSounds:
+  - sound: sounds/weather/bird.wav:40
+    minDuration: 30s
+    maxDuration: 2m

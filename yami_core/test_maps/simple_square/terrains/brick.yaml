@@ -1,0 +1,3 @@
+canWalk: true
+canShoot: true
+defaultFootstepSound: sounds/footsteps/brick.wav:70

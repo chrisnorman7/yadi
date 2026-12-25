@@ -1,0 +1,3 @@
+canWalk: false
+canShoot: false
+defaultFootstepSound: sounds/footsteps/wall.wav:60

@@ -1,0 +1,7 @@
+outerSurface:
+  id: square
+weatherSystemIds:
+  - normal
+music: sounds/music/square.ogg:20
+startX: 5
+startY: 5
