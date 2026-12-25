@@ -72,5 +72,41 @@ void main() {
       expect(copy.footstepSounds, terrain.footstepSounds);
       expect(copy.defaultFootstepSound, terrain.defaultFootstepSound);
     });
+
+    group('weather-dependent values', () {
+      const rain = WeatherSystem(id: 'rain');
+      const sun = WeatherSystem(id: 'sun');
+      const rainSound = SoundReference(path: 'rain.wav');
+      const defaultSound = SoundReference(path: 'default.wav');
+      const terrain = Terrain(
+        id: 'ground',
+        stepLengths: {'rain': 0.0},
+        defaultStepLength: 2.0,
+        stepIntervals: {'rain': Duration.zero},
+        defaultStepInterval: Duration(seconds: 1),
+        footstepSounds: {'rain': rainSound},
+        defaultFootstepSound: defaultSound,
+      );
+
+      test('uses the step length for the weather or the default', () {
+        expect(terrain.getStepLength(rain), 0.0);
+        expect(terrain.getStepLength(sun), 2.0);
+      });
+
+      test('uses the step interval for the weather or the default', () {
+        expect(terrain.getStepInterval(rain), Duration.zero);
+        expect(terrain.getStepInterval(sun), const Duration(seconds: 1));
+      });
+
+      test('uses the footstep sound for the weather or the default', () {
+        expect(terrain.getFootstepSound(rain), rainSound);
+        expect(terrain.getFootstepSound(sun), defaultSound);
+      });
+
+      test('returns null when no footstep sound is configured', () {
+        const silent = Terrain(id: 'silent');
+        expect(silent.getFootstepSound(sun), isNull);
+      });
+    });
   });
 }

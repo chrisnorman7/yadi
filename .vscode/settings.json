@@ -3,6 +3,7 @@
     "analyzer",
     "formals",
     "math",
+    "nonmatching",
     "pubspec",
     "unawaited",
     "yami"
