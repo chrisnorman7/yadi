@@ -30,7 +30,7 @@ class SoundReference {
 
   /// Convert an instance to JSON.
   String toJson() {
-    final v = (volume * 100).floor();
+    final v = (volume * 100).round();
     return '$path$_separator$v';
   }
 
