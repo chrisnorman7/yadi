@@ -128,32 +128,27 @@ class YamiContext {
   GameMapTile getTileAt({
     required GameMap gameMap,
     required Point<int> coordinates,
-    List<SurfaceSpan> surfaces = const [],
   }) {
-    final SurfaceSpan currentSurface;
-    if (surfaces.isEmpty) {
-      final outerSurface = SurfaceSpan(
-        surface: getSurface(gameMap.outerSurface.id),
-        start: gameMap.startCoordinates,
-      );
-      if (!outerSurface.spansCoordinates(coordinates)) {
-        throw StateError(
-          'Invalid coordinates for ${gameMap.id}: $coordinates.',
-        );
-      }
-      return getTileAt(
-        gameMap: gameMap,
-        coordinates: coordinates,
-        surfaces: [outerSurface],
-      );
-    } else {
-      currentSurface = surfaces.last;
+    final outerSurface = SurfaceSpan(
+      surface: getSurface(gameMap.outerSurface.id),
+      start: gameMap.startCoordinates,
+    );
+    if (!outerSurface.spansCoordinates(coordinates)) {
+      throw StateError('Invalid coordinates for ${gameMap.id}: $coordinates.');
     }
+    return _getTileAt(coordinates: coordinates, surfaces: [outerSurface]);
+  }
+
+  /// Recursively descend through child surfaces, starting at [surfaces].
+  GameMapTile _getTileAt({
+    required Point<int> coordinates,
+    required List<SurfaceSpan> surfaces,
+  }) {
+    final currentSurface = surfaces.last;
     for (final child in currentSurface.surface.children) {
       final span = currentSurface.getChildSpan(getSurface(child.id));
       if (span.spansCoordinates(coordinates)) {
-        return getTileAt(
-          gameMap: gameMap,
+        return _getTileAt(
           coordinates: coordinates,
           surfaces: [...surfaces, span],
         );
