@@ -20,6 +20,8 @@ class GameMap {
     this.defaultFacing = 0,
     this.startX = 0,
     this.startY = 0,
+    this.fadeIn = const Duration(seconds: 3),
+    this.fadeOut = const Duration(seconds: 5),
   });
 
   /// Create an instance from a JSON object.
@@ -52,6 +54,14 @@ class GameMap {
 
   /// The starting y coordinate for players.
   final int startY;
+
+  /// How quickly music and other sounds should fade in.
+  @DurationConverter()
+  final Duration fadeIn;
+
+  /// How quickly music and other sounds should fade out.
+  @DurationConverter()
+  final Duration fadeOut;
 
   /// Convert an instance to JSON.
   Map<String, dynamic> toJson() => _$GameMapToJson(this);

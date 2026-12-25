@@ -68,8 +68,224 @@ void main() {
     });
 
     test('throws StateError for coordinates outside the map', () {
-      expect(() => idsAt(-1, 0), throwsStateError);
-      expect(() => idsAt(0, 103), throwsStateError);
+      for (final point in [
+        const Point(-1, 0),
+        const Point(103, 0),
+        const Point(0, -1),
+        const Point(0, 103),
+      ]) {
+        expect(
+          () => context.getTileAt(gameMap: gameMap, coordinates: point),
+          throwsA(
+            isA<StateError>().having(
+              (error) => error.message,
+              'message',
+              'Invalid coordinates for map: $point.',
+            ),
+          ),
+        );
+      }
+    });
+
+    test('uses the outer surface offset for bounds and child spans', () {
+      final offsetMap = GameMap(
+        id: 'offset',
+        outerSurface: ChildSurface(id: outer.id, x: -10, y: 20),
+        weatherSystemIds: const [],
+        startX: 99,
+        startY: 99,
+      );
+      final tile = context.getTileAt(
+        gameMap: offsetMap,
+        coordinates: const Point(-4, 26),
+      );
+      expect(tile.surfaces.map((s) => s.surface.id), ['outer', 'hall', 'room']);
+      expect(tile.surfaces.map((s) => s.start), const [
+        Point(-10, 20),
+        Point(-9, 21),
+        Point(-4, 26),
+      ]);
+      for (final point in [const Point(-10, 20), const Point(92, 122)]) {
+        expect(
+          context.getTileAt(gameMap: offsetMap, coordinates: point).surfaces,
+          hasLength(1),
+        );
+      }
+      for (final point in [
+        const Point(-11, 20),
+        const Point(93, 20),
+        const Point(-10, 19),
+        const Point(-10, 123),
+      ]) {
+        expect(
+          () => context.getTileAt(gameMap: offsetMap, coordinates: point),
+          throwsStateError,
+        );
+      }
+    });
+
+    test('collects distinct terrains from all matching surfaces', () {
+      const hallTerrain = Terrain(id: 'hallTerrain');
+      final terrainContext = YamiContext(
+        weatherSystems: const [],
+        terrains: const [terrain, hallTerrain],
+        surfaces: [
+          outer,
+          Surface(
+            id: hall.id,
+            terrainId: hallTerrain.id,
+            maxX: hall.maxX,
+            maxY: hall.maxY,
+            children: hall.children,
+          ),
+          room,
+        ],
+        gameMaps: [gameMap],
+      );
+
+      expect(
+        terrainContext
+            .getTileAt(gameMap: gameMap, coordinates: const Point(0, 0))
+            .terrains,
+        {terrain},
+      );
+      expect(
+        terrainContext
+            .getTileAt(gameMap: gameMap, coordinates: const Point(6, 6))
+            .terrains,
+        {terrain, hallTerrain},
+      );
+    });
+
+    test(
+      'selects the first matching sibling, skipping nonmatching siblings',
+      () {
+        const first = Surface(
+          id: 'first',
+          terrainId: 'terrain',
+          maxX: 2,
+          maxY: 2,
+        );
+        const second = Surface(
+          id: 'second',
+          terrainId: 'terrain',
+          maxX: 2,
+          maxY: 2,
+        );
+        const parent = Surface(
+          id: 'parent',
+          terrainId: 'terrain',
+          maxX: 10,
+          maxY: 10,
+          children: [
+            ChildSurface(id: 'first', x: 1, y: 1),
+            ChildSurface(id: 'second', x: 2, y: 2),
+          ],
+        );
+        const siblingMap = GameMap(
+          id: 'siblings',
+          outerSurface: ChildSurface(id: 'parent'),
+          weatherSystemIds: [],
+        );
+        const siblingContext = YamiContext(
+          weatherSystems: [],
+          terrains: [terrain],
+          surfaces: [parent, first, second],
+          gameMaps: [siblingMap],
+        );
+
+        expect(
+          siblingContext
+              .getTileAt(gameMap: siblingMap, coordinates: const Point(2, 2))
+              .surfaces
+              .map((s) => s.surface.id),
+          ['parent', 'first'],
+        );
+        expect(
+          siblingContext
+              .getTileAt(gameMap: siblingMap, coordinates: const Point(4, 4))
+              .surfaces
+              .map((s) => s.surface.id),
+          ['parent', 'second'],
+        );
+      },
+    );
+
+    test('propagates missing surface and terrain lookup errors', () {
+      const emptyContext = YamiContext(
+        weatherSystems: [],
+        terrains: [],
+        surfaces: [],
+        gameMaps: [],
+      );
+      expect(
+        () => emptyContext.getTileAt(
+          gameMap: gameMap,
+          coordinates: const Point(0, 0),
+        ),
+        throwsStateError,
+      );
+      final missingOuterTerrain = YamiContext(
+        weatherSystems: const [],
+        terrains: const [],
+        surfaces: [outer],
+        gameMaps: [gameMap],
+      );
+      expect(
+        () => missingOuterTerrain.getTileAt(
+          gameMap: gameMap,
+          coordinates: const Point(0, 0),
+        ),
+        throwsStateError,
+      );
+      expect(
+        () => missingOuterTerrain.getTileAt(
+          gameMap: gameMap,
+          coordinates: const Point(-1, 0),
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            'Invalid coordinates for map: Point(-1, 0).',
+          ),
+        ),
+      );
+      final missingChild = YamiContext(
+        weatherSystems: const [],
+        terrains: const [terrain],
+        surfaces: [outer],
+        gameMaps: [gameMap],
+      );
+      expect(
+        () => missingChild.getTileAt(
+          gameMap: gameMap,
+          coordinates: const Point(1, 1),
+        ),
+        throwsStateError,
+      );
+      final missingChildTerrain = YamiContext(
+        weatherSystems: const [],
+        terrains: const [terrain],
+        surfaces: [
+          outer,
+          Surface(id: hall.id, terrainId: 'missing'),
+        ],
+        gameMaps: [gameMap],
+      );
+      expect(
+        missingChildTerrain
+            .getTileAt(gameMap: gameMap, coordinates: const Point(0, 0))
+            .terrains,
+        {terrain},
+      );
+      expect(
+        () => missingChildTerrain.getTileAt(
+          gameMap: gameMap,
+          coordinates: const Point(1, 1),
+        ),
+        throwsStateError,
+      );
     });
   });
 

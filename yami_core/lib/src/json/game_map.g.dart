@@ -20,6 +20,12 @@ GameMap _$GameMapFromJson(Map<String, dynamic> json) => GameMap(
   defaultFacing: (json['defaultFacing'] as num?)?.toInt() ?? 0,
   startX: (json['startX'] as num?)?.toInt() ?? 0,
   startY: (json['startY'] as num?)?.toInt() ?? 0,
+  fadeIn: json['fadeIn'] == null
+      ? const Duration(seconds: 3)
+      : const DurationConverter().fromJson(json['fadeIn'] as String),
+  fadeOut: json['fadeOut'] == null
+      ? const Duration(seconds: 5)
+      : const DurationConverter().fromJson(json['fadeOut'] as String),
 );
 
 Map<String, dynamic> _$GameMapToJson(GameMap instance) => <String, dynamic>{
@@ -30,4 +36,6 @@ Map<String, dynamic> _$GameMapToJson(GameMap instance) => <String, dynamic>{
   'defaultFacing': instance.defaultFacing,
   'startX': instance.startX,
   'startY': instance.startY,
+  'fadeIn': const DurationConverter().toJson(instance.fadeIn),
+  'fadeOut': const DurationConverter().toJson(instance.fadeOut),
 };

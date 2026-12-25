@@ -136,24 +136,32 @@ class YamiContext {
     if (!outerSurface.spansCoordinates(coordinates)) {
       throw StateError('Invalid coordinates for ${gameMap.id}: $coordinates.');
     }
-    return _getTileAt(coordinates: coordinates, surfaces: [outerSurface]);
+    final terrain = getTerrain(outerSurface.surface.terrainId);
+    return _getTileAt(
+      coordinates: coordinates,
+      surfaces: [outerSurface],
+      terrains: {terrain},
+    );
   }
 
   /// Recursively descend through child surfaces, starting at [surfaces].
   GameMapTile _getTileAt({
     required Point<int> coordinates,
     required List<SurfaceSpan> surfaces,
+    required Set<Terrain> terrains,
   }) {
     final currentSurface = surfaces.last;
     for (final child in currentSurface.surface.children) {
       final span = currentSurface.getChildSpan(getSurface(child.id));
       if (span.spansCoordinates(coordinates)) {
+        final terrain = getTerrain(span.surface.terrainId);
         return _getTileAt(
           coordinates: coordinates,
           surfaces: [...surfaces, span],
+          terrains: {...terrains, terrain},
         );
       }
     }
-    return GameMapTile(surfaces: surfaces);
+    return GameMapTile(surfaces: surfaces, terrains: terrains);
   }
 }

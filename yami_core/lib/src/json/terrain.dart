@@ -83,4 +83,25 @@ class Terrain {
 
   /// Convert an instance to JSON.
   Map<String, dynamic> toJson() => _$TerrainToJson(this);
+
+  /// Get the footstep length for the given [weatherSystem].
+  ///
+  /// If [weatherSystem] is not found in [stepLengths], then [defaultStepLength]
+  /// will be returned.
+  double getStepLength(WeatherSystem weatherSystem) =>
+      stepLengths[weatherSystem.id] ?? defaultStepLength;
+
+  /// Get the step interval for the given [weatherSystem].
+  ///
+  /// If [weatherSystem] is not found in [stepIntervals], then
+  /// [defaultStepInterval] will be returned.
+  Duration getStepInterval(WeatherSystem weatherSystem) =>
+      stepIntervals[weatherSystem.id] ?? defaultStepInterval;
+
+  /// Get the correct footstep sound for the given [weatherSystem].
+  ///
+  /// If [weatherSystem] is not found in [footstepSounds], then
+  /// [defaultFootstepSound] will be returned.
+  SoundReference? getFootstepSound(WeatherSystem weatherSystem) =>
+      footstepSounds[weatherSystem.id] ?? defaultFootstepSound;
 }
