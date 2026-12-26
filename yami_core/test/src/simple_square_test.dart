@@ -22,7 +22,23 @@ void main() {
       getTerrainFilenames: () => yamlFiles('terrains'),
       getSurfaceFilenames: () => yamlFiles('maps'),
       getGameMapFilenames: () => yamlFiles('game_maps'),
+      equipmentPositionsFilename: path.join(
+        'test_maps',
+        'equipment',
+        'equipment_positions.yaml',
+      ),
     );
+    expect(context.equipmentPositions.map((p) => p.id), [
+      'head',
+      'neck',
+      'wield',
+      'left_hand',
+      'right_hand',
+    ]);
+    expect(context.getEquipmentPosition('wield').requiredIds, [
+      'left_hand',
+      'right_hand',
+    ]);
     final gameMap = context.getGameMap('simple_square');
     expect(gameMap.weatherSystemIds, ['normal']);
     final weather = context.getWeatherSystem(gameMap.weatherSystemIds.single);

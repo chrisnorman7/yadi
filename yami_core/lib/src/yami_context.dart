@@ -44,15 +44,20 @@ class YamiContext {
     required this.terrains,
     required this.surfaces,
     required this.gameMaps,
+    this.equipmentPositions = const [],
   });
 
   /// Create an instance from YAML files.
+  ///
+  /// If [equipmentPositionsFilename] is given, it is loaded through [loadFile]
+  /// and parsed with [equipmentPositionsFromJson].
   factory YamiContext.fromYaml({
     required FileLoader loadFile,
     required GetIds getWeatherSystemFilenames,
     required GetIds getTerrainFilenames,
     required GetIds getSurfaceFilenames,
     required GetIds getGameMapFilenames,
+    String? equipmentPositionsFilename,
   }) {
     final weatherSystemIds = getWeatherSystemFilenames();
     final weatherSystems = weatherSystemIds
@@ -91,11 +96,17 @@ class YamiContext {
           ),
         )
         .toList();
+    final equipmentPositions = equipmentPositionsFilename == null
+        ? const <EquipmentPosition>[]
+        : equipmentPositionsFromJson(
+            yamlToMap(loadFile(equipmentPositionsFilename)),
+          );
     return YamiContext(
       weatherSystems: weatherSystems,
       terrains: terrains,
       surfaces: surfaces,
       gameMaps: gameMaps,
+      equipmentPositions: equipmentPositions,
     );
   }
 
@@ -111,6 +122,9 @@ class YamiContext {
   /// The game maps which this context knows about.
   final List<GameMap> gameMaps;
 
+  /// The equipment positions which this context knows about.
+  final List<EquipmentPosition> equipmentPositions;
+
   /// Get a weather system by its [id].
   WeatherSystem getWeatherSystem(String id) =>
       weatherSystems.firstWhere((w) => w.id == id);
@@ -123,6 +137,10 @@ class YamiContext {
 
   /// Get a game map by its [id].
   GameMap getGameMap(String id) => gameMaps.firstWhere((g) => g.id == id);
+
+  /// Get an equipment position by its [id].
+  EquipmentPosition getEquipmentPosition(String id) =>
+      equipmentPositions.firstWhere((p) => p.id == id);
 
   /// Get a [GameMapTile] for the given [gameMap] at the given [coordinates].
   GameMapTile getTileAt({

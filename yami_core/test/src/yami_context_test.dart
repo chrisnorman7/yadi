@@ -291,11 +291,13 @@ void main() {
 
   group('Lookups', () {
     const rain = WeatherSystem(id: 'rain');
+    const head = EquipmentPosition(id: 'head', name: 'Worn on head');
     final lookupContext = YamiContext(
       weatherSystems: const [rain],
       terrains: const [terrain],
       surfaces: [outer, hall, room],
       gameMaps: [gameMap],
+      equipmentPositions: const [head],
     );
 
     test('Found by ID', () {
@@ -303,6 +305,7 @@ void main() {
       expect(lookupContext.getTerrain('terrain'), same(terrain));
       expect(lookupContext.getSurface('hall'), same(hall));
       expect(lookupContext.getGameMap('map'), same(gameMap));
+      expect(lookupContext.getEquipmentPosition('head'), same(head));
     });
 
     test('Unknown IDs throw StateError', () {
@@ -310,6 +313,19 @@ void main() {
       expect(() => lookupContext.getTerrain('x'), throwsStateError);
       expect(() => lookupContext.getSurface('x'), throwsStateError);
       expect(() => lookupContext.getGameMap('x'), throwsStateError);
+      expect(() => lookupContext.getEquipmentPosition('x'), throwsStateError);
+    });
+
+    test('Equipment positions default to empty', () {
+      expect(lookupContext.equipmentPositions, [head]);
+      const bare = YamiContext(
+        weatherSystems: [],
+        terrains: [],
+        surfaces: [],
+        gameMaps: [],
+      );
+      expect(bare.equipmentPositions, isEmpty);
+      expect(() => bare.getEquipmentPosition('head'), throwsStateError);
     });
   });
 
@@ -374,6 +390,14 @@ children:
     y: 1
 ''',
         'surfaces/square.yaml': 'terrainId: wall',
+        'equipment/positions.yaml': '''
+head: Worn on head
+wield:
+  name: Wielded
+  required:
+    - hand
+hand: Held in hand
+''',
         'maps/village.yaml': '''
 outerSurface:
   id: walls
@@ -394,6 +418,7 @@ weatherSystemIds:
           'surfaces/square.yaml',
         ],
         getGameMapFilenames: () => ['maps/village.yaml'],
+        equipmentPositionsFilename: 'equipment/positions.yaml',
       );
       expect(built.weatherSystems.map((w) => w.id), ['rain', 'sun']);
       expect(
@@ -409,6 +434,12 @@ weatherSystemIds:
       expect(built.getSurface('walls').children.single.id, 'square');
       expect(built.getGameMap('village').outerSurface.id, 'walls');
       expect(built.getGameMap('village').weatherSystemIds, ['rain', 'sun']);
+      expect(built.equipmentPositions.map((p) => p.id), [
+        'head',
+        'wield',
+        'hand',
+      ]);
+      expect(built.getEquipmentPosition('wield').requiredIds, ['hand']);
     });
 
     test('Empty file lists give an empty context', () {
@@ -423,6 +454,36 @@ weatherSystemIds:
       expect(built.terrains, isEmpty);
       expect(built.surfaces, isEmpty);
       expect(built.gameMaps, isEmpty);
+      expect(built.equipmentPositions, isEmpty);
+    });
+
+    test('Equipment positions file is optional and only read when given', () {
+      final requested = <String>[];
+      YamiContext.fromYaml(
+        loadFile: (id) {
+          requested.add(id);
+          return '';
+        },
+        getWeatherSystemFilenames: () => [],
+        getTerrainFilenames: () => [],
+        getSurfaceFilenames: () => [],
+        getGameMapFilenames: () => [],
+      );
+      expect(requested, isEmpty);
+    });
+
+    test('Invalid equipment positions throw FormatException', () {
+      expect(
+        () => YamiContext.fromYaml(
+          loadFile: (id) => 'a:\n  name: A\n  required:\n    - missing\n',
+          getWeatherSystemFilenames: () => [],
+          getTerrainFilenames: () => [],
+          getSurfaceFilenames: () => [],
+          getGameMapFilenames: () => [],
+          equipmentPositionsFilename: 'positions.yaml',
+        ),
+        throwsFormatException,
+      );
     });
   });
 }
