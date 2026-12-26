@@ -1,0 +1,11 @@
+head: Worn on head
+neck: Worn about neck
+wield:
+  # The name of the position.
+  name: Wielded
+  # The positions which must be free in order for this position to be filled.
+  required:
+    - left_hand
+    - right_hand
+left_hand: Held in left hand
+right_hand: Held in right hand
