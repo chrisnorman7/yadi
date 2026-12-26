@@ -1,5 +1,6 @@
 export 'child_surface.dart';
 export 'duration_converters.dart';
+export 'equipment_position.dart';
 export 'game_map.dart';
 export 'random_sound.dart';
 export 'sound_reference.dart';
